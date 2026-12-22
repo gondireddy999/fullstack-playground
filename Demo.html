@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Fransis College | Interactive Web Lab</title>
+<style>
+:root{font-family:system-ui,Arial,sans-serif;color:#17243b;background:#eef3fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:900px;margin:auto;padding:20px}.hero{background:linear-gradient(120deg,#163e85,#2879d9);color:white;border-radius:18px;padding:28px}.hero h1{margin:10px 0;font-size:clamp(25px,4vw,38px)}.card{background:white;border:1px solid #dce5f2;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 4px 14px #173c7110}.tag{font-size:12px;font-weight:800;letter-spacing:.08em;color:#175cd3}h2{margin:10px 0}p{line-height:1.55}label{display:block;font-weight:600;margin:12px 0 6px}input{width:100%;border:1px solid #9baac1;border-radius:8px;padding:12px;font:inherit}button{background:#175cd3;color:white;border:0;border-radius:8px;padding:11px 15px;cursor:pointer;margin:8px 5px 4px 0;font:inherit}button:hover{background:#1045a1}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #ffba49;outline-offset:2px}.result{background:#f6f9fe;border:1px solid #ccd6e4;padding:15px;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1d293d;color:#d6f9e2;padding:15px;border-radius:10px;font-size:13px}.good{color:#17633c}.bad{color:#a52a2a}.muted{color:#54647a;font-size:14px}.row{display:flex;flex-wrap:wrap;gap:4px}footer{text-align:center;color:#54647a;padding:20px}@media(prefers-color-scheme:dark){:root{background:#101827;color:#e9edf5}.card{background:#202c40;border-color:#40516c}.result{background:#142032;border-color:#40516c}input{background:#142032;color:white}.tag{color:#9fc4ff}.good{color:#8ce0b3}.bad{color:#ff9c9c}.muted,footer{color:#b9c6d8}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><strong>ST. FRANSIS COLLEGE</strong><h1>🌐 How Does the Web Work?</h1><p>Become a web developer, explore a web address, and send a request to a server.</p></header>
+<section class="card" aria-labelledby="htmlHeading"><span class="tag">EXPERIMENT 1 · HTML</span><h2 id="htmlHeading">Build your first web page</h2><p>HTML describes the structure of a web page. Change the text and click Render HTML.</p><label for="heading">Your heading</label><input id="heading" maxlength="100" value="Welcome to St. Fransis College"><label for="para">Your paragraph</label><input id="para" maxlength="180" value="I am learning how the web works!"><button type="button" id="render">▶ Render HTML</button><div class="result"><small>BROWSER PREVIEW</small><h2 id="previewTitle">Welcome to St. Fransis College</h2><p id="previewPara">I am learning how the web works!</p></div><details><summary>View the generated HTML source</summary><pre id="source"></pre></details><p class="muted">Remember: HTML defines structure, CSS controls appearance, and JavaScript adds behavior.</p></section>
+<section class="card" aria-labelledby="uriHeading"><span class="tag">EXPERIMENT 2 · URI</span><h2 id="uriHeading">Decode a web address</h2><p>A URI identifies a resource. A URL is a type of URI that also describes how to access it.</p><label for="address">Try changing this example URL</label><input id="address" value="https://www.stfranciscollege.edu.in/view-pdf/pgcoe"><button type="button" id="decode">🔎 Decode URI</button><div class="result" id="uriResult" aria-live="polite"></div><p class="muted">Challenge: Change <strong>lesson=1</strong> to <strong>lesson=2</strong>. Which component changes?</p></section>
+<section class="card" aria-labelledby="httpHeading"><span class="tag">EXPERIMENT 3 · HTTP</span><h2 id="httpHeading">Talk to a web server</h2><p>HTTP defines how clients request resources and how servers respond. Choose an action to see a simulated exchange.</p><div class="row"><button type="button" data-request="GET">GET</button><button type="button" data-request="POST">POST</button><button type="button" data-request="DELETE">DELETE</button><button type="button" data-request="MISSING">404 Test</button></div><div class="result" id="httpResult" aria-live="polite">Select a request to begin.</div><p class="muted">Classroom simulation only. No network requests are sent and no data is stored on a server.</p></section>
+<section class="card" aria-labelledby="quizHeading"><span class="tag">QUICK KNOWLEDGE CHECK</span><h2 id="quizHeading">🎓 Test yourself</h2><p id="question"></p><div id="answers" class="row"></div><p id="feedback" aria-live="polite"></p><button type="button" id="next" hidden>Next question →</button><p id="score" aria-live="polite"></p></section>
+<footer>St. Fransis College · Core Components of the Web: HTML, URI and HTTP</footer>
+</main>
+<script>
+(() => {
+'use strict';
+const el = id => document.getElementById(id);
+const escapeHTML = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function render(){
+  const h = el('heading').value || 'Untitled page';
+  const p = el('para').value || ' ';
+  el('previewTitle').textContent = h;
+  el('previewPara').textContent = p;
+  el('source').textContent = '<!DOCTYPE html>\n<html>\n<head>\n  <title>My Page</title>\n</head>\n<body>\n  <h1>' + escapeHTML(h) + '</h1>\n  <p>' + escapeHTML(p) + '</p>\n</body>\n</html>';
+}
+el('render').addEventListener('click', render);
+render();
+function decode(){
+  const box = el('uriResult');
+  box.replaceChildren();
+  try {
+    const u = new URL(el('address').value);
+    if (!['http:', 'https:'].includes(u.protocol)) throw new Error('Invalid scheme');
+    const parts = [['Scheme',u.protocol.slice(0,-1)],['Host',u.host],['Path',u.pathname],['Query',u.search || '(none)'],['Fragment',u.hash || '(none)']];
+    for (const [name,value] of parts){
+      const row = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = name + ': ';
+      row.append(strong, document.createTextNode(value));
+      box.append(row);
+    }
+  } catch {box.textContent = 'Please enter a valid absolute http:// or https:// URL.';}
+}
+el('decode').addEventListener('click',decode);
+decode();
+const responses = {
+  GET:['GET /students HTTP/1.1','200 OK','{"students":["Asha","Ravi"]}'],
+  POST:['POST /students HTTP/1.1','201 Created','{"message":"Student created"}'],
+  DELETE:['DELETE /students/1 HTTP/1.1','204 No Content','(empty response body)'],
+  MISSING:['GET /missing HTTP/1.1','404 Not Found','{"error":"Resource not found"}']
+};
+document.querySelectorAll('[data-request]').forEach(button => button.addEventListener('click', () => {
+  const [request,status,body] = responses[button.dataset.request];
+  const box = el('httpResult');
+  box.replaceChildren();
+  const req = document.createElement('p'); req.textContent = '📤 Browser → Server: ' + request;
+  const res = document.createElement('p'); res.textContent = '📥 Server → Browser: HTTP/1.1 ' + status;
+  const payload = document.createElement('pre'); payload.textContent = body;
+  box.append(req,res,payload);
+}));
+const questions = [
+  ['Which technology defines the structure of a web page?',['HTML','HTTP','URI'],'HTML'],
+  ['Which identifies a resource on the web?',['CSS','URI','JavaScript'],'URI'],
+  ['Which HTTP status means Not Found?',['200','404','201'],'404'],
+  ['Which HTTP method normally retrieves data?',['GET','DELETE','POST'],'GET']
+];
+let index = 0, score = 0;
+function showQuestion(){
+  const [question,options,correct] = questions[index];
+  el('question').textContent = (index+1) + '. ' + question;
+  el('answers').replaceChildren();
+  el('feedback').textContent = '';
+  el('next').hidden = true;
+  for (const answer of options){
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = answer;
+    button.addEventListener('click', () => {
+      const ok = answer === correct;
+      if(ok) score++;
+      el('feedback').textContent = ok ? '✅ Correct!' : '❌ Not quite. Correct answer: ' + correct;
+      el('feedback').className = ok ? 'good' : 'bad';
+      el('answers').querySelectorAll('button').forEach(b => b.disabled = true);
+      el('score').textContent = 'Score: ' + score + ' / ' + (index+1);
+      el('next').hidden = false;
+    });
+    el('answers').append(button);
+  }
+}
+el('next').addEventListener('click', () => {
+  index++;
+  if(index >= questions.length){
+    el('question').textContent = '🎉 Activity complete!';
+    el('answers').replaceChildren();
+    el('feedback').textContent = 'Final score: ' + score + ' / ' + questions.length;
+    el('next').textContent = 'Try again';
+    index = -1; score = 0;
+  } else {
+    el('next').textContent = 'Next question →';
+    showQuestion();
+  }
+});
+showQuestion();
+})();
+</script>
+</body>
+</html>

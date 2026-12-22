@@ -1,38 +1,37 @@
 # Full Stack Development Playground
 
-### St. Fransis College | Learn by building
+### Learn by building
 
 Welcome to **Full Stack Development Playground**, a hands-on learning repository for students beginning their journey into modern web development.
 
 **Our goal:** Learn how the web works, build interactive interfaces, develop APIs, work with databases, and deploy one complete application.
 
-> **9 modules · 4 phases · 60 learning hours · 1 finished app**
+> **9 modules · 4 phases · 1 finished app**
 
 [Repository](https://github.com/gondireddy999/fullstack-playground)
 
 ## Learning roadmap
 
-| # | Module | Duration | What you'll build or practice |
-|---|---|---:|---|
-| 1 | Web Development Fundamentals | 2 hrs | Explore HTML, URI/URL, HTTP, browsers, and servers |
-| 2 | HTML5 | 5 hrs | Semantic pages, forms, tables, and accessibility |
-| 3 | CSS3 & Responsive Design | 7 hrs | Layouts with Flexbox, Grid, and media queries |
-| 4 | JavaScript | 10 hrs | DOM events, validation, fetch, and async programming |
-| 5 | React.js | 9 hrs | Components, props, state, forms, and routing |
-| 6 | Node.js & Express | 8 hrs | REST APIs, middleware, and error handling |
-| 7 | MySQL & MongoDB | 7 hrs | Data models, CRUD operations, and queries |
-| 8 | Git, GitHub & Deploy | 4 hrs | Version control, pull requests, and deployment |
-| 9 | Mini Project | 8 hrs | Integrate, test, and demonstrate a full-stack app |
-| | **Total** | **60 hrs** | |
+| # | Module | What you'll build or practice |
+|---|---|---|
+| 1 | Web Development Fundamentals | Explore HTML, URI/URL, HTTP, browsers, and servers |
+| 2 | HTML5 | Semantic pages, forms, tables, and accessibility |
+| 3 | CSS3 & Responsive Design | Layouts with Flexbox, Grid, and media queries |
+| 4 | JavaScript | DOM events, validation, fetch, and async programming |
+| 5 | React.js | Components, props, state, forms, and routing |
+| 6 | Node.js & Express | REST APIs, middleware, and error handling |
+| 7 | MySQL & MongoDB | Data models, CRUD operations, and queries |
+| 8 | Git, GitHub & Deploy | Version control, pull requests, and deployment |
+| 9 | Mini Project | Integrate, test, and demonstrate a full-stack app |
 
 ### Four learning phases
 
-| Phase | Modules | Hours | Milestone |
-|---|---|---:|---|
-| **Foundation** | 1–3 | 14 | Build a responsive static website |
-| **Frontend** | 4–5 | 19 | Build an interactive React interface |
-| **Backend & Data** | 6–7 | 15 | Create a REST API backed by a database |
-| **Ship It** | 8–9 | 12 | Version, deploy, and present the finished app |
+| Phase | Modules | Milestone |
+|---|---|---|
+| **Foundation** | 1–3 | Build a responsive static website |
+| **Frontend** | 4–5 | Build an interactive React interface |
+| **Backend & Data** | 6–7 | Create a REST API backed by a database |
+| **Ship It** | 8–9 | Version, deploy, and present the finished app |
 
 ## How the web works: your first lab
 
@@ -105,55 +104,55 @@ Keep each module self-contained with its own examples, exercises, and setup note
 
 ## Module-by-module activities
 
-### 01. Web Development Fundamentals (2 hrs)
+### 01. Web Development Fundamentals
 - Explain client, server, browser, DNS, and request/response flow.
 - Identify HTML, URI, and HTTP in a real browsing scenario.
 - Inspect a request and response using browser DevTools → Network.
 - **Challenge:** Explain why a missing page might return `404 Not Found`.
 
-### 02. HTML5 (5 hrs)
+### 02. HTML5
 - Practice headings, paragraphs, links, images, lists, and tables.
 - Use semantic elements such as `header`, `main`, `section`, and `footer`.
 - Build a student registration form with labels and validation attributes.
 - **Deliverable:** Accessible college information page.
 
-### 03. CSS3 & Responsive Design (7 hrs)
+### 03. CSS3 & Responsive Design
 - Learn selectors, the box model, spacing, colors, and typography.
 - Build layouts using Flexbox and CSS Grid.
 - Adapt the page for mobile and desktop screens.
 - **Deliverable:** Responsive college landing page.
 
-### 04. JavaScript (10 hrs)
+### 04. JavaScript
 - Work with variables, functions, arrays, objects, and conditions.
 - Update the DOM and respond to user events.
 - Learn promises, `async`/`await`, JSON, and `fetch`.
 - **Deliverable:** Interactive student task tracker.
 
-### 05. React.js (9 hrs)
+### 05. React.js
 - Create reusable components and pass props.
 - Manage state and forms with hooks.
 - Fetch and display API data; add client-side navigation.
 - **Deliverable:** Student dashboard UI.
 
-### 06. Node.js & Express (8 hrs)
+### 06. Node.js & Express
 - Create an Express application and REST endpoints.
 - Practice routing, middleware, validation, and error handling.
 - Use HTTP status codes appropriately.
 - **Deliverable:** Student management CRUD API.
 
-### 07. MySQL & MongoDB (7 hrs)
+### 07. MySQL & MongoDB
 - Compare relational and document data models.
 - Design student/course records and practice CRUD queries.
 - Connect an Express API to **one chosen database** for the mini project.
 - **Deliverable:** Persistent data layer.
 
-### 08. Git, GitHub & Deploy (4 hrs)
+### 08. Git, GitHub & Deploy
 - Practice `clone`, `branch`, `add`, `commit`, `push`, and pull requests.
 - Learn `.gitignore`, environment variables, and deployment basics.
 - Deploy the frontend and backend to suitable hosting services.
 - **Deliverable:** Public demo URL and documented setup steps.
 
-### 09. Mini Project (8 hrs)
+### 09. Mini Project
 - Combine frontend, backend, and database skills.
 - Test key workflows, handle failures, and prepare a demo.
 - **Deliverable:** One finished full-stack application.
